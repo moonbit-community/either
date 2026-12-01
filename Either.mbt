@@ -1,9 +1,10 @@
 ///|
 /// Inspired by Haskell's Either and Rust's either library, this enum represents a value that can be one of two types.
+#derive(Debug, Eq, Hash)
 pub(all) enum Either[L, R] {
   Left(L)
   Right(R)
-} derive(Debug, Eq, Hash)
+}
 
 ///|
 pub impl[L : Show, R : Show] Show for Either[L, R] with fn output(self, logger) {
