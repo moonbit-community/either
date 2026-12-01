@@ -35,10 +35,11 @@ pub fn[L, R] right(R) -> Either[L, R]
 // Errors
 
 // Types and methods
+#derive(Eq, Hash, @debug.Debug)
 pub(all) enum Either[L, R] {
   Left(L)
   Right(R)
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn[L, R, T] Either::either(Self[L, R], (L) -> T raise?, (R) -> T raise?) -> T raise?
 pub fn[L : Eq, R : Eq] Either::equal(Self[L, R], Self[L, R]) -> Bool
 pub fn[L, R] Either::expect_left(Self[L, R], String) -> L
